@@ -1,0 +1,16 @@
+{
+  "issuer": "Circle",
+  "stablecoin": "USDC",
+  "as_of_utc": "2026-04-30T23:59:00Z",
+  "currency": "USD",
+  "reported_circulation_usd": 77047590794,
+  "reported_reserves_usd": 77123668726,
+  "reported_fund_net_assets_usd": 66367076329,
+  "reported_other_net_assets_usd": 10756592397,
+  "source": "https://6778953.fs1.hubspotusercontent-na1.net/hubfs/6778953/USDCAttestationReports/2026/2026%20USDC_Examination%20Report%20April%2026.pdf",
+  "source_report_date": "2026-05-28",
+  "retrieved_on": "2026-12-22",
+  "source_pages": "2, 4, 5",
+  "simulation_ready": false,
+  "notes": "Historical independently examined management assertion. Reported circulation is a disclosure-defined measure, not a verified full redemption liability ledger. Underlying fund assets are represented on a look-through basis; do not also add fund shares. Signed settlement adjustments are not assumed to be spendable cash. Fund-level assets are not assumed to be directly accessible to the issuer."
+}
