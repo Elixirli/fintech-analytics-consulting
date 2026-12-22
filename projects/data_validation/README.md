@@ -1,16 +1,8 @@
-# Financial Data Validation Sample
+# Financial Data Validation
 
-## Objective
-Create a reusable checklist for reviewing financial datasets before modeling or reporting.
+A reusable financial data quality checklist covering data completeness, unique identifiers, sign and unit consistency, reconciliation, exception review and source-to-output traceability.
 
-## Validation Areas
-- Missing values
-- Duplicate records
-- Date consistency
-- Sign and unit consistency
-- Balance / reconciliation checks
-- Outlier review
-- Source-to-output traceability
+- [Validation checklist](validation_checklist.md)
+- [Pegility](../pegility/): a separate implementation example with automated reserve reconciliation and simulation tests.
 
-## Data Note
-This sample is intended as a reusable consulting work product and does not contain client-confidential data.
+Use the checklist before modeling or reporting. It is a template, not a claim of a completed client audit or independent assurance.

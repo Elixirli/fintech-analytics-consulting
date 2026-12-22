@@ -27,12 +27,12 @@ Metadata holds the source URL, snapshot time, report date, retrieval date, circu
 | market_value_usd | Opening asset value |
 | maturity_day / maturity_proceeds_usd | Day and cash amount at contractual maturity |
 | sale_allowed / daily_sale_limit_usd | Whether and how much can be monetized |
-| settlement_lag_days | Assumed sale-to-cash delay; calendar rules to be specified in engine |
+| settlement_lag_days | Assumed sale-to-cash delay; current engine uses calendar-day lags; business-day rules are planned |
 | execution_haircut_bps | Incremental execution cost; 100 bps = 1% |
 | modified_duration_years | Sensitivity to a yield shock |
 | new_requests_usd / deadline_days | Demand submitted that day and maximum allowed payment delay |
 
-These synthetic fields define the minimal starting case, not the final schema. Real analysis will additionally need counterparty IDs, access constraints, business-day calendars, fund redemption cutoffs, outstanding queue cohorts, approved price and haircut models, and field-level provenance. Unknown critical values remain unknown; do not replace them with zero.
+These fields describe the initial synthetic examples and conceptual ledger. The current multi-account simulation schema is specified in [simulation_engine.md](simulation_engine.md) and implemented in src/simulation_inputs.py. Real issuer data are not yet supported. Real analysis will additionally need counterparty IDs, access constraints, business-day calendars, fund redemption cutoffs, outstanding queue cohorts, approved price and haircut models, and field-level provenance. Unknown critical values remain unknown; do not replace them with zero.
 
 ## Public data decision
 

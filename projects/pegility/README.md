@@ -4,6 +4,15 @@
 
 *Stability is more than a 1:1 ratio.*
 
+## Current status — December 2026
+
+- Public reserve data: dated USDC snapshot (April 30, 2026), reconciled to disclosed totals; not simulation-ready.
+- Excel: working reserve and redemption prototype with six illustrative scenarios.
+- Python: deterministic daily simulation and accounting checks, with 16 unit tests across baseline validation and scenario simulation.
+- Next: reverse stress testing and reserve allocation / liquidity–yield analysis, followed by a web interface. Secondary-market monitoring remains a proposed extension.
+
+[Quick start](START_HERE.md) · [Simulation engine](docs/simulation_engine.md) · [Data dictionary](docs/data_dictionary.md)
+
 ## 1. Overview
 
 Pegility is an independent risk management platform under development for USD-backed payment stablecoin issuers and their treasury and risk teams. It is designed to assess reserve adequacy, simulate redemption cash flows, evaluate asset monetization capacity and identify liquidity and reserve coverage breaches under normal and stressed conditions.
@@ -64,9 +73,9 @@ The following foundations inform implementation rather than constitute a separat
 
 ## 5. MVP scope and data strategy
 
-V1 supports a single USD-denominated fiat-backed stablecoin reserve portfolio over 1–30 calendar days, with explicit settlement calendars. Two input modes share the same engine:
+V1 supports a single USD-denominated fiat-backed stablecoin reserve portfolio over 1–30 calendar days, with assumed calendar-day settlement lags; business-day calendars are planned. The intended input modes are:
 
-- **Public demonstration:** synthetic examples and dated public issuer disclosures, starting with Circle/USDC if data reconciliation succeeds. Unobserved operating parameters are scenario assumptions, not issuer facts.
+- **Public demonstration:** synthetic examples for simulation, and dated public issuer disclosures for baseline reconciliation. The disclosed USDC snapshot cannot be simulated without additional verified operational inputs. Unobserved operating parameters are scenario assumptions, not issuer facts.
 - **Issuer analysis:** user-supplied reserve positions, actual redemption obligations, operating calendars, limits and approved stress assumptions using a standardized template. Initially local execution only for confidential data; no production custody or live account integrations.
 
 | Required input | Public demonstration | Issuer mode |
@@ -116,17 +125,23 @@ Cap new demand by unrequested outstanding claims. Only completed payments reduce
 
 ### 6.4 Liquidation strategy comparison
 
-Start with cash-first, then eligible assets ranked by access, settlement time and execution cost. Compare with constrained proportional sales as a second policy. Respect inventory, settlement calendars and sale limits. Disclose whether planned maturities or future requests are known to a policy; do not claim either rule is optimal.
+The current engine supports cash-first or no-sale policies. Cash-first ranks eligible assets by settlement lag, execution haircut, maturity and ID. A constrained proportional-sale policy is proposed for later comparison. Respect inventory, settlement calendars and sale limits. Disclose whether planned maturities or future requests are known to a policy; do not claim either rule is optimal.
 
-### 6.5 Reverse stress testing
+### 6.5 Reverse stress testing (planned)
 
 Set daily weights `w[t]` summing to one and a cumulative demand scale `s` between zero and one: `R[t] = s * L[0] * w[t]`, subject to unrequested claims. Search scenario grids for the first tested severity producing overdue payments or economic reserve coverage below 100%, or a user-defined internal risk-limit breach. Report grid resolution, binding constraint and cases without a breach in the tested range. Use bisection only if monotonicity is established. Thresholds are conditional capacities, not failure probabilities.
 
+### 6.6 Reserve allocation and secondary-market liquidity (planned)
+
+Use the existing simulation engine to compare alternative reserve allocations and assumed gross annualized carry subject to scenario-specific overdue-payment and coverage constraints. The result is conditional on the tested scenarios, assumptions and available instruments, not an optimal allocation for every issuer.
+
+A separate market-monitoring layer may track observed peg deviations, pool liquidity, imbalance and standardized trade-size slippage. Secondary-market swaps are not automatically issuer redemption requests. Market observations may motivate explicit scenario inputs; no causal conversion from DEX trading to redemption demand is assumed. The reserve engine continues to value contractual USD redemption claims at par.
+
 ## 7. Scenarios and decision outputs
 
-Standard scenarios: baseline, front-loaded redemption run, gradual redemption run, upward yield shock, bank access disruption, settlement delay and combined stress. All shock sizes and timing are configurable and explicitly labeled.
+Implemented scenarios: Baseline, Fast run, Gradual run, Bank restriction, Rate shock and Combined stress. Settlement delay is included in Combined stress. All shock sizes and timing are configurable and explicitly labeled.
 
-Outputs include 1/7/30-day liquidity capacity (where the horizon permits), daily cash and receivables, paid/unpaid/overdue claims, peak overdue funding gap, asset sales and execution losses, stressed reserve coverage and surplus, first breach date and reverse-stress boundary. Show outstanding claims and assumptions beside coverage ratios. A scenario comparison should identify the binding driver and quantify how alternative assumptions or policies change the outcome, rather than produce unsupported automatic recommendations.
+Current outputs include daily cash and receivables, paid/unpaid/overdue claims, peak overdue funding gap, asset sales and execution losses, stressed reserve coverage and surplus, first breach day and gross opening carry. Liquidity capacity metrics and reverse-stress boundaries are planned. Show outstanding claims and assumptions beside coverage ratios. A scenario comparison should identify the binding driver and quantify how alternative assumptions or policies change the outcome, rather than produce unsupported automatic recommendations.
 
 Illustration (synthetic USD millions): reserves 105, claims 100, available cash 15, other assets 90. A same-day request of 30 yields payment 15 and overdue claims 15 on day 1. If a repo matures for 20 on day 2, the remaining 15 can be paid and cash closes at 5. Day-1 coverage is 90/85 = 105.88%, despite a missed deadline. This is the type of operational risk the platform should expose.
 
@@ -143,24 +158,25 @@ Illustration (synthetic USD millions): reserves 105, claims 100, available cash 
 
 | Stage | Deliverable / exit condition |
 |---|---|
-| 1. Product and regulatory specification (current) | Defined workflow, scope and selected regulatory mapping |
-| 2. Data feasibility | Reconciled public reserve snapshot, CSV schema and data dictionary; synthetic fallback |
-| 3. Excel prototype | Daily reserve and redemption ledger with hand-checked scenarios |
-| 4. Python engine | Deterministic calculation modules and passing accounting tests |
-| 5. Web MVP | Import, baseline dashboard, scenario runner, comparison, reverse stress and CSV report export |
-| 6. Validation and feedback | Historical replay, limitations, practitioner feedback and prioritized improvements |
+| 1. Product and regulatory specification (initial specification complete) | Defined workflow, scope and selected regulatory mapping |
+| 2. Data feasibility (initial baseline complete) | Reconciled public reserve snapshot, CSV schema and data dictionary; synthetic fallback |
+| 3. Excel prototype (implemented) | Daily reserve and redemption ledger with hand-checked scenarios |
+| 4. Python engine (implemented) | Deterministic calculation modules and passing accounting tests |
+| 5. Reverse stress / allocation (planned) | Conditional breach thresholds and liquidity–yield comparison |
+| 6. Web MVP (planned) | Import, baseline dashboard, scenario runner, comparison, reverse stress and CSV report export |
+| 7. Validation and feedback (planned) | Historical replay, limitations, practitioner feedback and prioritized improvements |
 
-Proposed stack: Python, pandas, NumPy, pytest, Streamlit and Plotly; local CSV/SQLite for early development. Public demo uses nonconfidential sample data only. Authentication, access controls, encryption, retention rules, deployment review and independent model validation are prerequisites for production use with confidential issuer data.
+Current stack: Python standard library (Decimal, unittest), CSV/JSON and Excel. Proposed interface: Streamlit and Plotly; local CSV/SQLite for early development. Public demo uses nonconfidential sample data only. Authentication, access controls, encryption, retention rules, deployment review and independent model validation are prerequisites for production use with confidential issuer data.
 
 ```
-stable_stress/
+pegility/
   README.md
   docs/          # regulatory mapping, methodology, user workflow
   data/          # permitted public/synthetic inputs and provenance
   models/        # Excel validation prototype
   src/           # data validation and calculation engine
   tests/         # accounting and scenario tests
-  app/           # web interface
+  app/           # planned web interface (not yet present)
 ```
 
 Out of scope for V1: public ratings, live market monitoring, trading or custody, endogenous run prediction, automated legal compliance, financing optimization, full corporate solvency and systemwide contagion modeling.
@@ -183,4 +199,4 @@ Out of scope for V1: public ratings, live market monitoring, trading or custody,
 
 ## 11. Limitations and independence
 
-Pegility is a planned decision-support prototype, not a production-ready risk system, regulatory certification, audit opinion, investment recommendation or guarantee of redemption. Outputs depend on data completeness, operating constraints and scenario assumptions. No confidential issuer information or proprietary partner materials should be published without permission. The model specification is independently developed using public references; actual usability, calibration and commercial demand remain to be validated.
+Pegility is an early decision-support prototype, not a production-ready risk system, regulatory certification, audit opinion, investment recommendation or guarantee of redemption. Outputs depend on data completeness, operating constraints and scenario assumptions. No confidential issuer information or proprietary partner materials should be published without permission. The model specification is independently developed using public references; actual usability, calibration and commercial demand remain to be validated.

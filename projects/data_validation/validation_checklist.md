@@ -10,3 +10,9 @@
 - [ ] Review unusual or extreme values
 - [ ] Document adjustments and assumptions
 - [ ] Preserve source-to-output traceability
+
+- [ ] Record source version, as-of date, currency, and any transformations
+- [ ] Distinguish observed values from assumptions and unknowns
+- [ ] Confirm missing critical inputs block calculation instead of defaulting to zero
+- [ ] Confirm no double counting of aggregated and component-level positions
+- [ ] Record unresolved exceptions, responsible reviewer and resolution status

@@ -1,35 +1,11 @@
 # Equity Research & Financial Modeling
 
-## Overview
+## Case study: Dutch Bros Inc. (NYSE: BROS)
 
-This project focuses on fundamental company analysis, financial statement modeling, earnings forecasting, valuation, and financial risk assessment.
+Independent educational research prepared before inclusion in this portfolio. The case covers business fundamentals, historical performance, revenue and earnings forecasts, financial statement modeling, valuation, sensitivity analysis, catalysts and risks. The recommendation reflects the original case assumptions and date, not current investment advice.
 
-It includes independent equity research case studies and reusable financial modeling templates designed to support structured and data-driven company analysis.
+## Reusable modeling template
 
-## Case Studies
+`Equity_Research_Model.xlsx` adapts the analytical structure for repeatable company research: operating assumptions, forecasts, valuation, scenario analysis and model consistency checks. The original case model and report are retained separately for reference where sharing is permitted.
 
-### Dutch Bros Inc. (NYSE: BROS)
-
-An independent research case study covering:
-
-Business fundamentals and competitive positioning
-
-Historical financial and operating performance
-
-Revenue and earnings forecasting
-
-Three-statement financial modeling
-
-DCF and relative valuation
-
-Scenario and sensitivity analysis
-
-Key risks and business catalysts
-
-## Financial Modeling Templates
-
-A reusable Excel-based financial modeling framework developed from prior equity research work, including operating assumptions, financial forecasts, valuation, scenario analysis, and model consistency checks.
-
-## Disclaimer
-
-These materials are provided for analytical and educational purposes only. They do not constitute personalized investment advice or client-specific investment recommendations.
+Company-specific assumptions and historical inputs require updating before reuse. The materials do not constitute personalized investment advice, research commissioned by a client or an offer to manage assets.

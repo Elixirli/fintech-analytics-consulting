@@ -18,3 +18,25 @@ Thumbs.db
 ~$*.xlsx
 __pycache__/
 .ipynb_checkpoints/
+
+# Private operating and immigration records
+/work_logs/
+/docs/degree_relationship.md
+/docs/job_duties.md
+/business_development/prospect_research.xlsx
+/business_development/outreach_drafts.md
+/business_development/contacts*
+/business_development/outreach_tracker*
+.env
+.env.*
+!.env.example
+*.pfx
+*.p12
+*.log
+
+# Local Python environments and generated output
+.venv/
+venv/
+.pytest_cache/
+*.py[cod]
+/projects/pegility/results/

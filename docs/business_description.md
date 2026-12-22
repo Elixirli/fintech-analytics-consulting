@@ -1,9 +1,14 @@
-# Business Description
+# Business Scope
 
-The business provides financial technology and financial data analytics services to startups, small businesses, and other organizations that need support with financial analysis, modeling, reporting, and data-driven decision-making.
+The practice focuses on financial technology and financial data analytics for startups, small businesses and other organizations.
 
-Services may include financial data analysis, financial modeling and forecasting, KPI and performance analysis, risk analytics, dashboard development, data validation and reconciliation, FinTech research, and financial workflow analysis.
+## Service areas
 
-The business applies tools including Excel, Python, SQL, and data visualization platforms to support financial analysis and improve the accuracy and efficiency of finance-related workflows.
+- Financial modeling: operating forecasts, scenario analysis and KPI reporting.
+- Financial data analytics: reconciliation, data quality, dashboards and traceable reporting.
+- FinTech risk analytics: reserve and liquidity analysis, stress testing and financial model validation.
+- Financial workflow analysis: identifying opportunities for reproducibility, accuracy and automation.
 
-The business does not provide personalized investment advice, manage client assets, or make securities buy/sell recommendations.
+Development uses Excel and Python, with SQL and visualization tools where appropriate. Current independent product development centers on Pegility, a prototype for stablecoin treasury and liquidity risk analysis.
+
+Selected previous financial research and modeling work is presented as educational portfolio material, not as a client engagement. The practice does not provide personalized investment advice, manage assets, execute securities transactions or offer legal or regulatory certification.

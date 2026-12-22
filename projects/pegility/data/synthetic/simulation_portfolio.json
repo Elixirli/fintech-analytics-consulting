@@ -1,0 +1,18 @@
+{
+  "provenance": "synthetic",
+  "currency": "USD",
+  "outstanding_claims_usd": 100000000,
+  "cash_accounts": [
+    {"id": "cash_1", "counterparty": "Synthetic Bank A", "balance_usd": 15000000, "annual_yield": "0.01"}
+  ],
+  "positions": [
+    {"id": "repo_1", "counterparty": "Synthetic Dealer A", "type": "reverse_repo",
+      "market_value_usd": 20000000, "maturity_day": 2, "maturity_proceeds_usd": 20000000,
+      "sale_allowed": false, "settlement_lag_days": 0, "haircut_bps": 0,
+      "daily_sale_limit_usd": 0, "modified_duration": "0", "annual_yield": "0.04", "receipt_account": "cash_1"},
+    {"id": "bill_1", "counterparty": "Synthetic Custodian A", "type": "treasury",
+      "market_value_usd": 70000000, "maturity_day": 30, "maturity_proceeds_usd": 70000000,
+      "sale_allowed": true, "settlement_lag_days": 1, "haircut_bps": 10,
+      "daily_sale_limit_usd": 10000000, "modified_duration": "0.08", "annual_yield": "0.042", "receipt_account": "cash_1"}
+  ]
+}
